@@ -9,7 +9,7 @@ const produtos = [
     categoria: 'Cimento',
     descricao: 'Cimento de qualidade para construção e reformas.',
     preco: 39.90,
-    imagem: 'https://images.unsplash.com/photo-1513467655676-561b7d489a88?w=500&q=80',
+    imagem: 'https://copafer.vtexassets.com/arquivos/ids/157268/cimento-para-todas-as-obras-50kg-cpii-f-32-votoran_z3_638168925261115192.jpg?v=638742835664330000',
   },
   {
     id: 2,
@@ -17,7 +17,7 @@ const produtos = [
     categoria: 'Alvenaria',
     descricao: 'Tijolo resistente para construção de paredes.',
     preco: 1.20,
-    imagem: 'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?w=500&q=80',
+    imagem: 'https://guiamaispratico.com.br/storage/products/985/7621/8_Furos-2020-03-24-16-49-51-50816.jpg',
   },
   {
     id: 3,
@@ -25,7 +25,7 @@ const produtos = [
     categoria: 'Agregados',
     descricao: 'Areia indicada para diferentes etapas da obra.',
     preco: 120.00,
-    imagem: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=500&q=80',
+    imagem: 'https://telhanorte.vtexassets.com/arquivos/ids/1321684/2555611-Image-3.jpg?v=639071206681500000',
   },
   {
     id: 4,
@@ -33,7 +33,7 @@ const produtos = [
     categoria: 'Pintura',
     descricao: 'Tinta para acabamento e proteção de paredes.',
     preco: 189.90,
-    imagem: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=500&q=80',
+    imagem: 'https://images.tcdn.com.br/img/img_prod/645418/tinta_acrilica_toque_fosco_completo_branco_neve_suvinil_18l_3099_1_980e75cf0c5289681f82f1424d8702b5.jpg',
   },
   {
     id: 5,
@@ -41,7 +41,7 @@ const produtos = [
     categoria: 'Acabamento',
     descricao: 'Piso para renovar ambientes da sua casa.',
     preco: 49.90,
-    imagem: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500&q=80',
+    imagem: 'https://images.tcdn.com.br/img/img_prod/1256793/piso_lef_57x57cm_brilhante_pulpis_bege_59200_2_30m_6986_2_471a0c5d43d41968e978c9b6d954e837.jpg',
   },
   {
     id: 6,
@@ -49,7 +49,7 @@ const produtos = [
     categoria: 'Cimento',
     descricao: 'Argamassa para assentamento de revestimentos.',
     preco: 32.90,
-    imagem: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=500&q=80',
+    imagem: 'https://images.tcdn.com.br/img/img_prod/1356546/quartzolit_argamassa_acii_interno_externo_cz_c_20kg_225_1_4302d78bad5100616e70037af13d8bf9.jpg',
   },
   {
     id: 7,
@@ -57,7 +57,7 @@ const produtos = [
     categoria: 'Alvenaria',
     descricao: 'Bloco resistente para obras e construções.',
     preco: 4.50,
-    imagem: 'https://images.unsplash.com/photo-1517581177682-a085bb7ffb38?w=500&q=80',
+    imagem: 'https://cms.construp.com.br/api/assets/webp/produto/QTcloh5KX4SxHTyzVnBrDod14ifAoenZ3ZgPupzG.png',
   },
   {
     id: 8,
@@ -65,7 +65,7 @@ const produtos = [
     categoria: 'Acabamento',
     descricao: 'Revestimento para deixar seu ambiente moderno.',
     preco: 59.90,
-    imagem: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500&q=80',
+    imagem: 'https://images.tcdn.com.br/img/img_prod/759969/revestimento_marmore_cinza_34x60_cx_2_10_3545_1_9995cc3e69959f2caa3f283b2c948a9a.jpeg',
   },
 ]
 
@@ -362,3 +362,12 @@ export default function App() {
     </>
   )
 }
+
+
+
+
+
+
+
+
+
