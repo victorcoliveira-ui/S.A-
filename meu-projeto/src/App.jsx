@@ -1,6 +1,75 @@
-﻿import './App.css'
+﻿
+import { useMemo, useState } from 'react'
+import './App.css'
 
-function Cabecalho() {
+const produtos = [
+  {
+    id: 1,
+    nome: 'Cimento CP II',
+    categoria: 'Cimento',
+    descricao: 'Cimento de qualidade para construção e reformas.',
+    preco: 39.90,
+    imagem: 'https://images.unsplash.com/photo-1513467655676-561b7d489a88?w=500&q=80',
+  },
+  {
+    id: 2,
+    nome: 'Tijolo Cerâmico',
+    categoria: 'Alvenaria',
+    descricao: 'Tijolo resistente para construção de paredes.',
+    preco: 1.20,
+    imagem: 'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?w=500&q=80',
+  },
+  {
+    id: 3,
+    nome: 'Areia Média',
+    categoria: 'Agregados',
+    descricao: 'Areia indicada para diferentes etapas da obra.',
+    preco: 120.00,
+    imagem: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=500&q=80',
+  },
+  {
+    id: 4,
+    nome: 'Tinta Acrílica',
+    categoria: 'Pintura',
+    descricao: 'Tinta para acabamento e proteção de paredes.',
+    preco: 189.90,
+    imagem: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=500&q=80',
+  },
+  {
+    id: 5,
+    nome: 'Piso Cerâmico',
+    categoria: 'Acabamento',
+    descricao: 'Piso para renovar ambientes da sua casa.',
+    preco: 49.90,
+    imagem: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500&q=80',
+  },
+  {
+    id: 6,
+    nome: 'Argamassa AC-II',
+    categoria: 'Cimento',
+    descricao: 'Argamassa para assentamento de revestimentos.',
+    preco: 32.90,
+    imagem: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=500&q=80',
+  },
+  {
+    id: 7,
+    nome: 'Bloco de Concreto',
+    categoria: 'Alvenaria',
+    descricao: 'Bloco resistente para obras e construções.',
+    preco: 4.50,
+    imagem: 'https://images.unsplash.com/photo-1517581177682-a085bb7ffb38?w=500&q=80',
+  },
+  {
+    id: 8,
+    nome: 'Revestimento',
+    categoria: 'Acabamento',
+    descricao: 'Revestimento para deixar seu ambiente moderno.',
+    preco: 59.90,
+    imagem: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500&q=80',
+  },
+]
+
+function Cabecalho({ quantidade }) {
   return (
     <header className="cabecalho">
       <div className="container cabecalho-conteudo">
@@ -14,8 +83,12 @@ function Cabecalho() {
 
         <nav className="menu">
           <a href="#inicio">Início</a>
+          <a href="#produtos">Produtos</a>
           <a href="#sobre">Sobre nós</a>
           <a href="#contato">Contato</a>
+          <a href="#produtos" className="link-carrinho">
+            Carrinho <span>{quantidade}</span>
+          </a>
         </nav>
       </div>
     </header>
@@ -38,8 +111,8 @@ function Inicio() {
             para acompanhar você do começo ao fim da obra.
           </p>
 
-          <a className="botao botao-claro" href="#sobre">
-            Conheça nossa loja <span>→</span>
+          <a className="botao botao-claro" href="#produtos">
+            Conheça nossos produtos <span>→</span>
           </a>
         </div>
       </section>
@@ -69,68 +142,181 @@ function Inicio() {
           </p>
         </div>
       </section>
-
-      <section className="sobre" id="sobre">
-        <div className="container sobre-conteudo">
-          <div>
-            <span className="sobretitulo">QUEM SOMOS</span>
-
-            <h2>
-              Construindo confiança junto com você.
-            </h2>
-
-            <p>
-              Estamos aqui para facilitar sua construção ou
-              reforma com materiais de qualidade, atendimento
-              próximo e soluções para diferentes etapas da sua obra.
-            </p>
-
-            <a className="link-texto" href="#contato">
-              Fale com a nossa equipe →
-            </a>
-          </div>
-
-          <div className="sobre-imagem">
-            <img
-              src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=85"
-              alt="Projeto de construção"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="contato" id="contato">
-        <div className="container">
-          <span className="sobretitulo">
-            ESTAMOS AQUI PARA AJUDAR
-          </span>
-
-          <h2>Vamos tirar seu projeto do papel?</h2>
-
-          <div className="contato-grid">
-            <p>
-              <strong>Materiais</strong>
-              Tudo o que você precisa para sua construção.
-            </p>
-
-            <p>
-              <strong>Atendimento</strong>
-              Orientação para ajudar na sua escolha.
-            </p>
-
-            <p>
-              <strong>Entrega</strong>
-              Consulte as condições para sua região.
-            </p>
-
-            <p>
-              <strong>Orçamentos</strong>
-              Planeje sua obra com mais facilidade.
-            </p>
-          </div>
-        </div>
-      </section>
     </>
+  )
+}
+
+function Catalogo({ adicionar }) {
+  const [busca, setBusca] = useState('')
+  const [categoria, setCategoria] = useState('Todos')
+
+  const categorias = [
+    'Todos',
+    'Cimento',
+    'Alvenaria',
+    'Agregados',
+    'Pintura',
+    'Acabamento',
+  ]
+
+  const produtosFiltrados = useMemo(() => {
+    return produtos.filter((produto) => {
+      const correspondeBusca = produto.nome
+        .toLowerCase()
+        .includes(busca.toLowerCase())
+
+      const correspondeCategoria =
+        categoria === 'Todos' || produto.categoria === categoria
+
+      return correspondeBusca && correspondeCategoria
+    })
+  }, [busca, categoria])
+
+  return (
+    <section className="secao container" id="produtos">
+      <div className="cabecalho-secao">
+        <div>
+          <span className="sobretitulo">NOSSO CATÁLOGO</span>
+          <h2>Encontre tudo para sua obra</h2>
+          <p>Produtos selecionados para construir e reformar.</p>
+        </div>
+
+        <label className="busca">
+          <span aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            placeholder="Pesquisar produto..."
+            value={busca}
+            onChange={(evento) => setBusca(evento.target.value)}
+            aria-label="Pesquisar produtos"
+          />
+        </label>
+      </div>
+
+      <div className="filtros" aria-label="Categorias de produtos">
+        {categorias.map((item) => (
+          <button
+            key={item}
+            type="button"
+            className={categoria === item ? 'filtro ativo' : 'filtro'}
+            onClick={() => setCategoria(item)}
+            aria-pressed={categoria === item}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+
+      <div className="grade-produtos">
+        {produtosFiltrados.map((produto) => (
+          <article className="card-produto" key={produto.id}>
+            <div className="imagem-produto">
+              <img
+                src={produto.imagem}
+                alt={produto.nome}
+                loading="lazy"
+              />
+              <span>{produto.categoria}</span>
+            </div>
+
+            <div className="produto-info">
+              <h3>{produto.nome}</h3>
+              <p>{produto.descricao}</p>
+
+              <div className="produto-rodape">
+                <strong>
+                  {produto.preco.toLocaleString('pt-BR', {
+                    style: 'currency',
+                    currency: 'BRL',
+                  })}
+                </strong>
+
+                <button
+                  className="botao-adicionar"
+                  type="button"
+                  onClick={() => adicionar(produto)}
+                >
+                  + Adicionar
+                </button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {produtosFiltrados.length === 0 && (
+        <div className="aviso-vazio">
+          <h3>Nenhum produto encontrado.</h3>
+          <p>Tente pesquisar por outro nome ou categoria.</p>
+        </div>
+      )}
+    </section>
+  )
+}
+
+function Sobre() {
+  return (
+    <section className="sobre" id="sobre">
+      <div className="container sobre-conteudo">
+        <div>
+          <span className="sobretitulo">QUEM SOMOS</span>
+
+          <h2>Construindo confiança junto com você.</h2>
+
+          <p>
+            Estamos aqui para facilitar sua construção ou
+            reforma com materiais de qualidade, atendimento
+            próximo e soluções para diferentes etapas da sua obra.
+          </p>
+
+          <a className="link-texto" href="#contato">
+            Fale com a nossa equipe →
+          </a>
+        </div>
+
+        <div className="sobre-imagem">
+          <img
+            src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=85"
+            alt="Projeto de construção"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Contato() {
+  return (
+    <section className="contato" id="contato">
+      <div className="container">
+        <span className="sobretitulo">ESTAMOS AQUI PARA AJUDAR</span>
+
+        <h2>Vamos tirar seu projeto do papel?</h2>
+
+        <div className="contato-grid">
+          <p>
+            <strong>Materiais</strong>
+            Tudo o que você precisa para sua construção.
+          </p>
+
+          <p>
+            <strong>Atendimento</strong>
+            Orientação para ajudar na sua escolha.
+          </p>
+
+          <p>
+            <strong>Entrega</strong>
+            Consulte as condições para sua região.
+          </p>
+
+          <p>
+            <strong>Orçamentos</strong>
+            Planeje sua obra com mais facilidade.
+          </p>
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -153,12 +339,23 @@ function Rodape() {
 }
 
 export default function App() {
+  const [carrinho, setCarrinho] = useState([])
+
+  function adicionar(produto) {
+    setCarrinho((atual) => [...atual, produto])
+  }
+
+  const quantidade = carrinho.length
+
   return (
     <>
-      <Cabecalho />
+      <Cabecalho quantidade={quantidade} />
 
       <main>
         <Inicio />
+        <Catalogo adicionar={adicionar} />
+        <Sobre />
+        <Contato />
       </main>
 
       <Rodape />
