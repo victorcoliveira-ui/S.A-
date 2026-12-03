@@ -2,6 +2,14 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import './App.css'
 
+import {
+  adicionarItem,
+  alterarQuantidade as atualizarQuantidade,
+  removerItem,
+  calcularQuantidade,
+  calcularTotal
+} from './carrinho'
+
 import Cabecalho from './components/Cabecalho'
 import Carrinho from './components/Carrinho'
 import Rodape from './components/Rodape'
@@ -16,48 +24,22 @@ export default function App() {
   const [carrinhoAberto, setCarrinhoAberto] = useState(false)
 
   function adicionar(produto) {
-    setCarrinho((atual) => {
-      const existente = atual.find((item) => item.id === produto.id)
-
-      if (existente) {
-        return atual.map((item) =>
-          item.id === produto.id
-            ? { ...item, quantidade: item.quantidade + 1 }
-            : item
-        )
-      }
-
-      return [...atual, { ...produto, quantidade: 1 }]
-    })
-
+    setCarrinho((atual) => adicionarItem(atual, produto))
     setCarrinhoAberto(true)
   }
 
   function alterarQuantidade(id, variacao) {
     setCarrinho((atual) =>
-      atual
-        .map((item) =>
-          item.id === id
-            ? { ...item, quantidade: item.quantidade + variacao }
-            : item
-        )
-        .filter((item) => item.quantidade > 0)
+      atualizarQuantidade(atual, id, variacao)
     )
   }
 
   function remover(id) {
-    setCarrinho((atual) => atual.filter((item) => item.id !== id))
+    setCarrinho((atual) => removerItem(atual, id))
   }
 
-  const quantidade = carrinho.reduce(
-    (soma, item) => soma + item.quantidade,
-    0
-  )
-
-  const total = carrinho.reduce(
-    (soma, item) => soma + item.preco * item.quantidade,
-    0
-  )
+  const quantidade = calcularQuantidade(carrinho)
+  const total = calcularTotal(carrinho)
 
   return (
     <BrowserRouter>
