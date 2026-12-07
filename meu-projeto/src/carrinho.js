@@ -1,5 +1,15 @@
 ﻿export function adicionarItem(carrinho, produto) {
   // Adiciona um produto ou aumenta sua quantidade se já estiver no carrinho.
+if (
+  !produto ||
+  !Number.isFinite(produto.id) ||
+  typeof produto.nome !== 'string' ||
+  !produto.nome.trim() ||
+  !Number.isFinite(produto.preco) ||
+  produto.preco <= 0
+) {
+  return carrinho
+}
   const existente = carrinho.find((item) => item.id === produto.id)
 
   if (existente) {

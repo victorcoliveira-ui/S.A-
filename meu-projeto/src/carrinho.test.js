@@ -64,6 +64,26 @@ describe('Funções do carrinho', () => {
       { id: 2, nome: 'Tijolo', preco: 1.20, quantidade: 3 }
     ]
 
-    expect(calcularTotal(carrinho)).toBeCloseTo(83.40)
+       expect(calcularTotal(carrinho)).toBeCloseTo(83.40)
+  })
+
+  it('não deve adicionar um produto inválido', () => {
+    const resultado = adicionarItem([], null)
+
+    expect(resultado).toHaveLength(0)
+  })
+
+  it('não deve adicionar um produto sem nome', () => {
+    const produtoInvalido = { id: 2, nome: '', preco: 10 }
+    const resultado = adicionarItem([], produtoInvalido)
+
+    expect(resultado).toHaveLength(0)
+  })
+
+  it('não deve adicionar um produto com preço inválido', () => {
+    const produtoInvalido = { id: 2, nome: 'Tijolo', preco: -5 }
+    const resultado = adicionarItem([], produtoInvalido)
+
+    expect(resultado).toHaveLength(0)
   })
 })
