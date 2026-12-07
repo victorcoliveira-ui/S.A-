@@ -1,4 +1,5 @@
-﻿export default function Carrinho({ aberto, fechar, itens, alterarQuantidade, remover, total }) {
+﻿// Exibe o painel lateral com os produtos e o resumo da compra.
+export default function Carrinho({ aberto, fechar, itens, alterarQuantidade, remover, total }) {
   if (!aberto) return null
 
   const moeda = (valor) =>
@@ -79,3 +80,4 @@
     </div>
   )
 }
+

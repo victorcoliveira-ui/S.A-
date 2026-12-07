@@ -19,21 +19,25 @@ import Catalogo from './pages/Catalogo'
 import Sobre from './pages/Sobre'
 import Contato from './pages/Contato'
 
+// Componente principal que organiza as páginas e controla o carrinho.
 export default function App() {
   const [carrinho, setCarrinho] = useState([])
   const [carrinhoAberto, setCarrinhoAberto] = useState(false)
 
+  // Adiciona o produto ao carrinho e abre o painel lateral.
   function adicionar(produto) {
     setCarrinho((atual) => adicionarItem(atual, produto))
     setCarrinhoAberto(true)
   }
 
+  // Atualiza a quantidade de um produto no carrinho.
   function alterarQuantidade(id, variacao) {
     setCarrinho((atual) =>
       atualizarQuantidade(atual, id, variacao)
     )
   }
 
+  // Remove um produto do carrinho.
   function remover(id) {
     setCarrinho((atual) => removerItem(atual, id))
   }
@@ -70,3 +74,4 @@ export default function App() {
     </BrowserRouter>
   )
 }
+

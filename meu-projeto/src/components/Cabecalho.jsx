@@ -1,5 +1,6 @@
 ﻿import { Link } from 'react-router-dom'
 
+// Exibe a marca, os links de navegação e o acesso ao carrinho.
 export default function Cabecalho({ quantidade, abrirCarrinho }) {
   return (
     <header className="cabecalho">

@@ -1,4 +1,5 @@
-﻿export default function Inicio() {
+﻿// Apresenta o banner principal e os benefícios da loja.
+export default function Inicio() {
   return (
     <>
       <section className="banner" id="inicio">
@@ -48,4 +49,5 @@
     </>
   )
 }
+
 

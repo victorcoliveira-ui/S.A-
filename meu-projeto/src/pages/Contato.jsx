@@ -1,4 +1,5 @@
-﻿export default function Contato() {
+﻿// Apresenta as informações de atendimento e contato da loja.
+export default function Contato() {
   return (
     <section className="contato" id="contato">
       <div className="container">
@@ -31,3 +32,4 @@
     </section>
   )
 }
+

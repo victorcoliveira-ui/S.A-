@@ -1,6 +1,7 @@
 ﻿import { useMemo, useState } from 'react'
 import { produtos } from '../produtos'
 
+// Exibe o catálogo e permite pesquisar e filtrar os produtos.
 export default function Catalogo({ adicionar }) {
   const [busca, setBusca] = useState('')
   const [categoria, setCategoria] = useState('Todos')
@@ -108,3 +109,4 @@ export default function Catalogo({ adicionar }) {
     </section>
   )
 }
+

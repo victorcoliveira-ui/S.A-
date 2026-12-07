@@ -1,4 +1,5 @@
-﻿export default function Sobre() {
+﻿// Apresenta a loja e sua proposta de atendimento.
+export default function Sobre() {
   return (
     <section className="sobre" id="sobre">
       <div className="container sobre-conteudo">
@@ -29,4 +30,5 @@
     </section>
   )
 }
+
 

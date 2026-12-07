@@ -1,4 +1,5 @@
-﻿export default function Rodape() {
+﻿// Exibe as informações finais e os direitos da loja.
+export default function Rodape() {
   return (
     <footer className="rodape">
       <div className="container">
@@ -15,3 +16,4 @@
     </footer>
   )
 }
+
