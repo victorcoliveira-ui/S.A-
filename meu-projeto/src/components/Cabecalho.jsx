@@ -18,6 +18,7 @@ export default function Cabecalho({ quantidade, abrirCarrinho }) {
           <Link to="/produtos">Produtos</Link>
           <Link to="/sobre">Sobre nós</Link>
           <Link to="/contato">Contato</Link>
+	  <Link to="/feed">Feed</Link>
 
           <button type="button" className="link-carrinho" onClick={abrirCarrinho}>
             Carrinho <span>{quantidade}</span>
