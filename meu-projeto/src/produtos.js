@@ -13,7 +13,7 @@
     categoria: 'Alvenaria',
     descricao: 'Tijolo resistente para construção de paredes.',
     preco: 1.20,
-    imagem: '/tijolo.jpg',
+    imagem: '/tijolo.png',
   },
   {
     id: 3,
@@ -64,5 +64,7 @@
     imagem: 'https://images.tcdn.com.br/img/img_prod/759969/revestimento_marmore_cinza_34x60_cx_2_10_3545_1_9995cc3e69959f2caa3f283b2c948a9a.jpeg',
   },
 ]
+
+
 
 
