@@ -1,6 +1,7 @@
 ﻿
 import { useEffect, useMemo, useState } from 'react'
 import './App.css'
+import { produtos as produtosCatalogo } from './produtos'
 import FeedPage from './pages/FeedPage'
 import CreateFeed from './pages/CreateFeed'
 import EditFeed from './pages/EditFeed'
@@ -15,13 +16,6 @@ function NavLink({ to, end = false, className = '', children }) {
   const active = end ? path === to : path === to || (to !== '/' && path.startsWith(to))
   return <a href={to} className={`${className} ${active ? 'active' : ''}`.trim()}>{children}</a>
 }
-
-const produtosIniciais = [
-  { id: 1, nome: 'Cimento CP II', descricao: 'Saco 50kg, alta resistência', preco: 32.90, imagem: 'https://joli.vtexassets.com/arquivos/ids/658021-800-800?v=638443116578270000&width=800&height=800&aspect=true', categoria: 'Cimento' },
-  { id: 2, nome: 'Tijolo Cerâmico', descricao: 'Bloco 6 furos 9x19x19cm', preco: 0.85, imagem: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRc6d4FIBRebmn2pspxySIsax41voWQc3NqvwRIZ94jtemJE_HKQ7Fu1W4&s=10', categoria: 'Alvenaria' },
-  { id: 3, nome: 'Areia Média', descricao: 'Lavada e peneirada', preco: 120.00, imagem: 'https://cdn.awsli.com.br/800x800/1951/1951423/produto/102599382/91759d3aa2.jpg', categoria: 'Areia e pedra' },
-  { id: 4, nome: 'Ferro CA-50 10mm', descricao: 'Barra 12m', preco: 45.50, imagem: 'https://cdn.awsli.com.br/2500x2500/2405/2405461/produto/368473175/perfis-para-formas--3--h7nbqrbzg5.png', categoria: 'Ferragens' },
-]
 
 const lerStorage = (chave, padrao) => {
   try {
@@ -137,8 +131,13 @@ function Cadastro() {
 
 function ConteudoApp() {
   const [produtos, setProdutos] = useState(() => {
-    const salvos = lerStorage('produtos', produtosIniciais)
-    return Array.isArray(salvos) ? salvos.map((produto, indice) => ({ ...produto, id: produto.id ?? indice + 1 })) : produtosIniciais
+    const salvos = lerStorage('produtos', [])
+    const idsCatalogo = produtosCatalogo.map((produto) => produto.id)
+    const adicionais = Array.isArray(salvos)
+      ? salvos.filter((produto) => !idsCatalogo.includes(produto.id))
+      : []
+
+    return [...produtosCatalogo, ...adicionais]
   })
   const [carrinho, setCarrinho] = useState(() => {
     const salvos = lerStorage('carrinho', [])
@@ -173,5 +172,8 @@ function ConteudoApp() {
 export default function App() {
   return <ConteudoApp />
 }
+
+
+
 
 
