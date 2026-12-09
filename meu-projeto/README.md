@@ -1,16 +1,74 @@
-# React + Vite
+﻿# ConstruFácil
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Seu parceiro na obra!
 
-Currently, two official plugins are available:
+A ConstruFácil é uma loja virtual de materiais de construção desenvolvida com React e Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tecnologias
+- React
+- JavaScript
+- Vite
+- React Router DOM
+- CSS
+- Vitest
+- ESLint
+- PWA
 
-## React Compiler
+## Funcionalidades
+- Página inicial.
+- Catálogo de produtos.
+- Pesquisa e filtros por categoria.
+- Carrinho de compras.
+- Alteração de quantidades e remoção de produtos.
+- Cálculo do total da compra.
+- Página sobre a empresa.
+- Página de contato.
+- Feed de publicações.
+- Navegação entre páginas.
+- Recursos de instalação e funcionamento offline (PWA).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Organização
+- `src/components`: componentes reutilizáveis.
+- `src/pages`: páginas da aplicação.
+- `src/produtos.js`: cadastro dos produtos.
+- `public`: imagens e arquivos públicos.
+- `src/App.jsx`: componente principal.
 
-## Expanding the ESLint configuration
+## Como executar
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Instale as dependências:
+
+    npm install
+
+Inicie o projeto:
+
+    npm run dev
+
+## Testes
+
+Testes automatizados:
+
+    npm test
+
+Verificação de código:
+
+    npm run lint
+
+Build de produção:
+
+    npm run build
+
+Visualização da versão de produção:
+
+    npm run preview
+
+## Implantação
+
+O projeto está integrado ao GitHub e hospedado no Vercel.
+
+## Observação
+
+Nesta etapa, o projeto não possui integração com banco de dados. Os recursos de armazenamento local funcionam no navegador.
+
+---
+Desenvolvido como projeto acadêmico.
