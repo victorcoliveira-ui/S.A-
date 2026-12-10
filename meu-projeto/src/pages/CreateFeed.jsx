@@ -1,7 +1,9 @@
 ﻿import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { salvarPublicacao } from '../database/db'
 
 export default function CreateFeed() {
+  const navigate = useNavigate()
   const [titulo, setTitulo] = useState('')
   const [texto, setTexto] = useState('')
   const [erro, setErro] = useState('')
@@ -22,7 +24,7 @@ export default function CreateFeed() {
         data: new Date().toLocaleDateString('pt-BR')
       })
 
-      window.location.href = '/feed'
+      navigate('/feed')
     } catch {
       setErro('Não foi possível salvar a publicação.')
     }
@@ -60,3 +62,4 @@ export default function CreateFeed() {
     </main>
   )
 }
+

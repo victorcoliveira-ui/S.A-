@@ -1,8 +1,11 @@
 ﻿import { useEffect, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { buscarPublicacao, salvarPublicacao } from '../database/db'
 
 export default function EditFeed() {
-  const id = Number(new URLSearchParams(window.location.search).get('id'))
+  const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const id = Number(searchParams.get('id'))
   const idValido = Number.isFinite(id) && id > 0
 
   const [titulo, setTitulo] = useState('')
@@ -50,7 +53,7 @@ export default function EditFeed() {
         data: new Date().toLocaleDateString('pt-BR')
       })
 
-      window.location.href = '/feed'
+      navigate('/feed')
     } catch {
       setErro('Não foi possível atualizar a publicação.')
     }
@@ -94,3 +97,5 @@ export default function EditFeed() {
     </main>
   )
 }
+
+

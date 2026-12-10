@@ -1,5 +1,6 @@
 ﻿
 import { useEffect, useMemo, useState } from 'react'
+import { BrowserRouter, Routes, Route, Link, NavLink as RouterNavLink, useLocation, useNavigate } from 'react-router-dom'
 import './App.css'
 import { produtos as produtosCatalogo } from './produtos'
 import FeedPage from './pages/FeedPage'
@@ -7,16 +8,17 @@ import CreateFeed from './pages/CreateFeed'
 import EditFeed from './pages/EditFeed'
 
 
-function Link({ to, className = '', children }) {
-  return <a href={to} className={className}>{children}</a>
-}
-
 function NavLink({ to, end = false, className = '', children }) {
-  const path = window.location.pathname
-  const active = end ? path === to : path === to || (to !== '/' && path.startsWith(to))
-  return <a href={to} className={`${className} ${active ? 'active' : ''}`.trim()}>{children}</a>
+  return (
+    <RouterNavLink
+      to={to}
+      end={end}
+      className={({ isActive }) => `${className} ${isActive ? 'active' : ''}`.trim()}
+    >
+      {children}
+    </RouterNavLink>
+  )
 }
-
 const lerStorage = (chave, padrao) => {
   try {
     const valor = localStorage.getItem(chave)
@@ -28,7 +30,7 @@ const lerStorage = (chave, padrao) => {
 const moeda = (valor) => Number(valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 
 function Cabecalho({ quantidade }) {
-  const location = { pathname: window.location.pathname }
+  const location = useLocation()
   return (
     <header className="cabecalho">
       <div className="container cabecalho-conteudo">
@@ -38,9 +40,9 @@ function Cabecalho({ quantidade }) {
         </Link>
         <nav className="menu">
           <NavLink to="/" end>Início</NavLink>
-          <a href={location.pathname === '/' ? '#produtos' : '/#produtos'}>Produtos</a>
-          <a href={location.pathname === '/' ? '#sobre' : '/#sobre'}>Sobre nós</a>
-          <a href={location.pathname === '/' ? '#contato' : '/#contato'}>Contato</a>
+          <Link to={location.pathname === '/' ? '#produtos' : '/#produtos'}>Produtos</Link>
+          <Link to={location.pathname === '/' ? '#sobre' : '/#sobre'}>Sobre nós</Link>
+          <Link to={location.pathname === '/' ? '#contato' : '/#contato'}>Contato</Link>
           <NavLink className="link-carrinho" to="/carrinho">Carrinho <span>{quantidade}</span></NavLink>
           <NavLink to="/cadastro">Criar conta</NavLink><NavLink className="link-admin" to="/login">Área admin</NavLink>
         </nav>
@@ -144,7 +146,7 @@ function ConteudoApp() {
     return Array.isArray(salvos) ? salvos.map((item, indice) => ({ ...item, id: item.id ?? (item.indiceProduto != null ? item.indiceProduto + 1 : Date.now() + indice) })) : []
   })
   const [logado, setLogado] = useState(() => localStorage.getItem('logado') === 'sim')
-  const navigate = (path) => { window.location.href = path }
+  const navigate = useNavigate()
   useEffect(() => { localStorage.setItem('produtos', JSON.stringify(produtos)) }, [produtos])
   useEffect(() => { localStorage.setItem('carrinho', JSON.stringify(carrinho)) }, [carrinho])
   const quantidade = carrinho.reduce((soma, item) => soma + item.quantidade, 0)
@@ -157,21 +159,33 @@ function ConteudoApp() {
   const salvar = (produto) => setProdutos((atual) => atual.some((item) => item.id === produto.id) ? atual.map((item) => item.id === produto.id ? produto : item) : [...atual, produto])
   const entrar = () => { localStorage.setItem('logado', 'sim'); setLogado(true); navigate('/admin') }
   const sair = () => { localStorage.removeItem('logado'); setLogado(false); navigate('/') }
-  const caminho = window.location.pathname
-  let pagina = <Inicio produtos={produtos} adicionar={adicionar} />
-  if (caminho === '/feed') pagina = <FeedPage />
-  if (caminho === '/criar-feed') pagina = <CreateFeed />
-  if (caminho === '/editar-feed') pagina = <EditFeed />
-  if (caminho === '/carrinho') pagina = <Carrinho carrinho={carrinho} alterarQuantidade={alterarQuantidade} remover={remover} />
-  if (caminho === '/login') pagina = <Login aoEntrar={entrar} />
-  if (caminho === '/cadastro') pagina = <Cadastro />
-  if (caminho === '/admin') pagina = logado ? <Admin produtos={produtos} salvar={salvar} excluir={(id) => setProdutos((atual) => atual.filter((p) => p.id !== id))} sair={sair} /> : <Login aoEntrar={entrar} />
-  return <><Cabecalho quantidade={quantidade} />{pagina}<Rodape /></>
+  return (
+    <>
+      <Cabecalho quantidade={quantidade} />
+      <Routes>
+        <Route path="/" element={<Inicio produtos={produtos} adicionar={adicionar} />} />
+        <Route path="/feed" element={<FeedPage />} />
+        <Route path="/criar-feed" element={<CreateFeed />} />
+        <Route path="/editar-feed" element={<EditFeed />} />
+        <Route path="/carrinho" element={<Carrinho carrinho={carrinho} alterarQuantidade={alterarQuantidade} remover={remover} />} />
+        <Route path="/login" element={<Login aoEntrar={entrar} />} />
+        <Route path="/cadastro" element={<Cadastro />} />
+        <Route path="/admin" element={logado ? <Admin produtos={produtos} salvar={salvar} excluir={(id) => setProdutos((atual) => atual.filter((p) => p.id !== id))} sair={sair} /> : <Login aoEntrar={entrar} />} />
+        <Route path="*" element={<Inicio produtos={produtos} adicionar={adicionar} />} />
+      </Routes>
+      <Rodape />
+    </>
+  )
 }
 
 export default function App() {
-  return <ConteudoApp />
+  return (
+    <BrowserRouter>
+      <ConteudoApp />
+    </BrowserRouter>
+  )
 }
+
 
 
 

@@ -1,4 +1,5 @@
 ﻿import { useCallback, useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { listarPublicacoes } from '../database/db'
 import Feed from '../components/Feed'
 
@@ -43,9 +44,9 @@ export default function FeedPage() {
       <h1>Feed da ConstruFácil</h1>
       <p>Acompanhe novidades e compartilhe informações.</p>
 
-      <a className="botao" href="/criar-feed">
+      <Link className="botao" to="/criar-feed">
         Nova publicação
-      </a>
+      </Link>
 
       <h2>Publicações</h2>
 
@@ -65,3 +66,5 @@ export default function FeedPage() {
     </section>
   )
 }
+
+

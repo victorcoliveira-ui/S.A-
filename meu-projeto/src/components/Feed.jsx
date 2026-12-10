@@ -1,6 +1,8 @@
 ﻿import { excluirPublicacao } from '../database/db'
+import { useNavigate } from 'react-router-dom'
 
 export default function Feed({ publicacao, atualizarLista }) {
+  const navigate = useNavigate()
   async function excluir() {
     const confirmar = window.confirm('Deseja excluir esta publicação?')
 
@@ -15,7 +17,7 @@ export default function Feed({ publicacao, atualizarLista }) {
   }
 
   function editar() {
-    window.location.href = `/editar-feed?id=${publicacao.id}`
+    navigate(`/editar-feed?id=${publicacao.id}`)
   }
 
   return (
@@ -36,3 +38,4 @@ export default function Feed({ publicacao, atualizarLista }) {
     </article>
   )
 }
+
