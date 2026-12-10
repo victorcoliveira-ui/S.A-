@@ -1,6 +1,8 @@
-﻿const NOME_BANCO = 'construfacil'
+﻿
+const NOME_BANCO = 'construfacil'
 const NOME_TABELA = 'publicacoes'
 
+// Abre o banco de dados local e cria a tabela na primeira utilização.
 function abrirBanco() {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(NOME_BANCO, 1)
@@ -18,6 +20,7 @@ function abrirBanco() {
   })
 }
 
+// Busca todas as publicações e organiza da mais recente para a mais antiga.
 export async function listarPublicacoes() {
   const banco = await abrirBanco()
 
@@ -40,6 +43,7 @@ export async function listarPublicacoes() {
   })
 }
 
+// Busca uma publicação pelo seu identificador.
 export async function buscarPublicacao(id) {
   const banco = await abrirBanco()
 
@@ -58,6 +62,7 @@ export async function buscarPublicacao(id) {
   })
 }
 
+// Salva uma publicação ou atualiza uma já existente.
 export async function salvarPublicacao(publicacao) {
   const banco = await abrirBanco()
 
@@ -78,6 +83,7 @@ export async function salvarPublicacao(publicacao) {
   })
 }
 
+// Exclui uma publicação pelo identificador.
 export async function excluirPublicacao(id) {
   const banco = await abrirBanco()
 

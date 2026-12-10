@@ -62,7 +62,7 @@ main { flex: 1; }
 .cabecalho-secao p, .sobre p { color: var(--suave); margin: 0; line-height: 1.7; }
 .busca { display: flex; align-items: center; gap: 9px; width: min(290px, 100%); padding: 0 13px; border: 1px solid var(--borda); border-radius: 9px; background: white; color: var(--suave); }
 .busca input { width: 100%; min-width: 0; border: 0; outline: 0; padding: 12px 0; color: var(--texto); background: transparent; }
-.grade-produtos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 19px; }
+.grade-produtos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 19px; }
 .card-produto { overflow: hidden; border: 1px solid var(--borda); border-radius: 14px; background: white; transition: transform .2s, box-shadow .2s; }
 .card-produto:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(26,62,49,.09); }
 .imagem-produto { position: relative; height: 190px; padding: 12px; background: #f0f3ef; }
@@ -155,10 +155,12 @@ main { flex: 1; }
 @media (max-width: 900px) {
   .menu { gap: 12px; }
   .menu a { font-size: 12px; }
-  .grade-produtos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
   .painel { grid-template-columns: 1fr; }
   .contato-grid { grid-template-columns: repeat(2, 1fr); }
 }
+@media (min-width: 901px) { .grade-produtos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
 @media (max-width: 650px) {
   .container { width: min(100% - 28px, 1160px); }
   .cabecalho-conteudo { padding-block: 13px; flex-direction: column; gap: 12px; }
@@ -408,4 +410,5 @@ main { flex: 1; }
     height: 62px;
   }
 }
+
 
